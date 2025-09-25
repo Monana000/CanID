@@ -4,6 +4,7 @@ channels:
   - bioconda
   - default
 dependencies:
+  - r-rcppgsl
   - mapdamage2=2.2.2
   - r-base=4.3.3 
   - r-ggplot2

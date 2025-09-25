@@ -8,13 +8,9 @@ rule adapter_removal:
     input: 
     	path = lambda wildcards: PATHS[wildcards.library]
     output:
-        pair1 = "results/adrm/{library}.pair1.truncated.gz",
-        pair2 = "results/adrm/{library}.pair2.truncated.gz",
-        single = "results/adrm/{library}.singleton.truncated.gz",
-        collapse = "results/adrm/{library}.collapsed.gz",
-        collapse_trunc = "results/adrm/{library}.collapsed.truncated.gz",
-        disc = "results/adrm/{library}.discarded.gz",
-        set = "results/adrm/{library}.settings"
+	    trimmed = "results/adrm/{library}.truncated.gz",
+	    discarded = "results/adrm/{library}.discarded.gz",
+	    settings = "results/adrm/{library}.settings"
     params:
         library = lambda wildcards: wildcards.library
     conda:

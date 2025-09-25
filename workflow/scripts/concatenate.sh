@@ -1,15 +1,19 @@
 #!/bin/bash
-CONFIG=$1
+
+SAMPLE_TABLE=$1
 SAMPLE=$2
-#Loop to remove existing adrm files
-file="results/adrm/${SAMPLE}_adrm.fq.gz"
-if [ -f "$file" ]; then
-    rm "$file"
-    echo "Existing $file file removed."
-else
-    echo "No $file file to remove."
-fi
-#Creates a variable containing all library IDs for a given sample
-LIBRARY=$(cat $CONFIG | grep $SAMPLE | awk -F'[ \t]+' '{print $1}')
-#Combines collapsed reads from single/multiple libraries for a given sample
-for i in $LIBRARY; do cat results/adrm/${i}.collapsed.gz results/adrm/${i}.collapsed.truncated.gz >> results/adrm/${SAMPLE}_adrm.fq.gz; done
+
+# Find libraries associated with the given SAMPLE
+LIBRARIES=$(awk -v sample="$SAMPLE" '$2 == sample {print $1}' "$SAMPLE_TABLE")
+
+# Define output file
+OUT=results/adrm/${SAMPLE}_adrm.fq.gz
+
+# Clean up if previous version exists
+[ -f "$OUT" ] && rm "$OUT"
+
+# Concatenate .truncated.gz files (single-end only)
+for LIB in $LIBRARIES; do
+    cat results/adrm/${LIB}.truncated.gz >> "$OUT"
+done
+

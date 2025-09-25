@@ -1,0 +1,8 @@
+MANIFEST.in
+post-link.sh
+setup.py
+fix_gsl/__init__.py
+fix_gsl.egg-info/PKG-INFO
+fix_gsl.egg-info/SOURCES.txt
+fix_gsl.egg-info/dependency_links.txt
+fix_gsl.egg-info/top_level.txt

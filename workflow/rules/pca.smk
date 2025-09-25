@@ -7,7 +7,7 @@ rule merge_list:
     input:
         expand("results/stats/{run}_all_stats.txt", run = config["run"])
     params:
-        sample = expand(SAMPLES.keys())
+        sample = list(SAMPLES.keys())
     output:
         expand("results/merge/{run}_merge.txt", run = config["run"])      
     shell:
@@ -16,16 +16,24 @@ rule merge_list:
 #This rule merges haploid genotypes from unknown samples with the dog/wolf reference panel (670,718 SNPs)
 rule vcf_combine:
     input:
-        merge = expand("results/merge/{run}_merge.txt", run = config["run"])
+        merge = expand("results/merge/{run}_merge.txt", run=config["run"])
     output:
-        expand("results/merge/{run}_final_merged{ext}", ext=[".bed",".bim",".fam",".log",".nosex"], run = config["run"])
+        bed = expand("results/merge/{run}_final_merged.bed", run=config["run"]),
+        bim = expand("results/merge/{run}_final_merged.bim", run=config["run"]),
+        fam = expand("results/merge/{run}_final_merged.fam", run=config["run"])
+    log:
+        expand("results/merge/{run}_final_merged.log", run=config["run"]),
+        expand("results/merge/{run}_final_merged.nosex", run=config["run"])
     params:
         run = config["run"],
         snp = config["SNP_panel"]
     conda:
         "../envs/smartpca.yaml"
     shell:
-        "plink --bfile workflow/files/dog_wolf_panel_{params.snp} --merge-list {input.merge} --dog --make-bed --out results/merge/{params.run}_final_merged"
+        "plink --bfile workflow/files/dog_wolf_panel_{params.snp} "
+        "--merge-list {input.merge} --dog --make-bed "
+        "--out results/merge/{params.run}_final_merged"
+
 
 #This rule creates .ped and .map files from binary PLINK input
 rule format_input:

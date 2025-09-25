@@ -1,5 +1,5 @@
 #################################
-### Step 4: Calculate Summary ### 
+### Step 4: Calculate Summary ###
 ###  Statistics and Genotype  ###
 #################################
 

@@ -1,9 +1,13 @@
-name: duplicate_removal
+name: smartpca
 channels:
   - conda-forge
   - bioconda
-  - default
+  - defaults
 dependencies:
   - plink=1.90b6.21
   - admixtools=7.0.2
   - eigensoft=8.0.0
+  - bash
+  - pip
+  - pip:
+      - file://${PWD}/../../workflow/envs/fix-gsl

@@ -1,0 +1,11 @@
+package:
+  name: fix-gsl
+  version: "0.1"
+
+build:
+  noarch: generic
+  script: bash $RECIPE_DIR/post-link.sh
+
+about:
+  summary: "Symlink libgsl.so.25 to libgsl.so.27 for eigensoft compatibility"
+
